@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grabber</title>
+<style>
+    :root {
+        --fg: #f2f2f2; --dim: #9a9a9a; --faint: #5c5c5c;
+        --accent: #e5322d; --ok: #3ccf6e; --warn: #f0a640;
+        --line: linear-gradient(90deg, transparent, rgba(255,255,255,.22) 15%, rgba(255,255,255,.22) 85%, transparent);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: #141414; }
+    body {
+        width: 232px; color: var(--fg); user-select: none;
+        font: 13px/1 Poppins, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+        background:
+            radial-gradient(120% 60% at 15% 0%, rgba(255,255,255,.14), transparent 60%),
+            linear-gradient(165deg, #3b3b3b 0%, #202020 40%, #141414 100%);
+        background-color: #141414;
+    }
+    svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5;
+          stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    header { display: flex; align-items: center; gap: 8px; padding: 20px 18px 18px; }
+    .brand { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); margin-top: 2px; }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 6px var(--warn); }
+    .dot.bad { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+    .power { margin-left: auto; width: 30px; height: 30px; display: grid; place-items: center;
+             border-radius: 50%; border: 1px solid rgba(255,255,255,.18); color: var(--faint); }
+    .power.on { color: var(--fg); border-color: rgba(255,255,255,.4); box-shadow: 0 0 10px rgba(255,255,255,.12); }
+    .power svg { width: 15px; height: 15px; }
+
+    hr { border: 0; height: 1px; background: var(--line); margin: 0 18px; }
+    h2 { font-size: 11px; font-weight: 500; letter-spacing: .08em; color: var(--dim); padding: 16px 18px 6px; }
+
+    #main { transition: opacity .2s; }
+    #main.off { opacity: .35; pointer-events: none; }
+    nav { padding-bottom: 8px; }
+
+    button { all: unset; box-sizing: border-box; cursor: pointer; }
+    button:focus-visible { outline: 1px solid rgba(255,255,255,.4); outline-offset: -1px; }
+
+    .row { position: relative; display: flex; align-items: center; gap: 14px; width: 100%;
+           height: 44px; padding: 0 18px; color: #cfcfcf; transition: color .15s, background .15s; }
+    .row:hover { background: rgba(255,255,255,.04); color: var(--fg); }
+    .row.active { color: var(--fg); font-weight: 600; }
+    .row.active::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px;
+                          border-radius: 0 2px 2px 0; background: var(--accent); }
+    .row .end { margin-left: auto; color: var(--dim); }
+
+    .sub { overflow: hidden; max-height: 0; }
+    .ready .sub { transition: max-height .2s ease; }
+    .sub.open { max-height: 44px; }
+    .sub .row { padding-left: 50px; font-size: 12px; color: var(--dim); }
+
+    .switch { margin-left: auto; width: 26px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.15);
+              position: relative; }
+    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px;
+                     border-radius: 50%; background: #bdbdbd; }
+    .ready .switch { transition: background .15s; }
+    .ready .switch::after { transition: transform .15s, background .15s; }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(12px); background: #fff; }
+
+    kbd { margin-left: auto; min-width: 26px; height: 24px; padding: 0 7px; display: grid; place-items: center;
+          border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.05);
+          font: 600 13px/1 inherit; color: var(--fg); font-family: inherit; }
+    kbd.rec { border-color: var(--accent); color: var(--accent); animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: .4; } }
+    .reset { width: 24px; height: 24px; display: none; place-items: center; border-radius: 6px; color: var(--dim); margin-left: 4px; }
+    .reset:hover { color: var(--fg); background: rgba(255,255,255,.06); }
+    .reset.show { display: grid; }
+    .reset svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+<header>
+    <span class="brand">Grabber</span>
+    <span class="dot" id="dot"></span>
+    <button class="power" id="power" title="On / off" aria-label="On / off">
+        <svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    </button>
+</header>
+<hr>
+<div id="main">
+    <h2>MODE</h2>
+    <nav role="radiogroup">
+        <button class="row" data-mode="direct" role="radio" title="Download what's under the cursor">
+            <svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/><path d="M13 12l6 6"/></svg>
+            Hover
+        </button>
+        <button class="row" data-mode="click" role="radio" title="Click it, then download what opens">
+            <svg viewBox="0 0 24 24"><path d="M9 9l10 4-4 1.5L13.5 19z"/><path d="M5 3.5l1.2 2M3 7.5l2 .6M9.5 2.5l-.4 2.2"/></svg>
+            Click
+        </button>
+        <div class="sub" id="sub">
+            <button class="row" id="imagesOnly" role="switch" title="Click images only, videos download directly">
+                Images only
+                <span class="switch" id="imagesOnlySwitch"></span>
+            </button>
+        </div>
+    </nav>
+    <hr>
+    <nav>
+        <div class="row" id="keyRow" role="button" tabindex="0" title="Change shortcut (Esc cancels)">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8"/></svg>
+            Key
+            <kbd id="kbd"></kbd>
+            <button class="reset" id="reset" title="Reset" aria-label="Reset shortcut">
+                <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>
+            </button>
+        </div>
+    </nav>
+</div>
+<script src="settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

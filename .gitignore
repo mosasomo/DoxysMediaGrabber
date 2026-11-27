@@ -1,0 +1,7 @@
+.claude/
+dist/
+__pycache__/
+*.pyc
+*.log
+logs/
+assets/

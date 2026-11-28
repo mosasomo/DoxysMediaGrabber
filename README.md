@@ -1,6 +1,15 @@
-# Doxy's Media Grabber
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9bc728ec-a189-48b8-bd68-6c740d99fed8" alt="Dozy logo" width="200">
+</p>
+
+<h1 align="center">Doxy's Media Grabber</h1>
 
 Hover over an image or video and press `'` to save it to `Pictures\Grabbedmedia`.
+
+<img width="231" height="252" alt="Untitled" src="https://github.com/user-attachments/assets/c4677ff8-b144-4aa9-aa5f-a39609f1d438" />
+
 
 ## Install
 1. **Helper (Windows):** open `Installer` and double-click **Install.bat**. It installs Python if needed, then runs a small server in the background that starts with Windows. No admin rights needed.

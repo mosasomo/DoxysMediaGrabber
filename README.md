@@ -5,7 +5,7 @@
 </p>
 
 <h1 align="center">Doxy's Media Grabber</h1>
-
+ 
 Hover over an image or video and press `'` to save it to `Pictures\Grabbedmedia`.
 
 <img width="231" height="252" alt="Untitled" src="https://github.com/user-attachments/assets/c4677ff8-b144-4aa9-aa5f-a39609f1d438" />

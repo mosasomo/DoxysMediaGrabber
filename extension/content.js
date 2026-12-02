@@ -22,6 +22,7 @@
             if (k in GRABBER_DEFAULTS) settings[k] = newValue ?? GRABBER_DEFAULTS[k];
         }
         if ('enabled' in changes) setEnabled(settings.enabled !== false);
+        if ('hoverGlow' in changes) hovered?.el.classList.toggle('ext-hover', !!settings.hoverGlow);
     });
 
     function setEnabled(on) {
@@ -157,7 +158,7 @@
             const media = mediaAtPoint(lastX, lastY);
             if (media?.el !== hovered?.el) clearHover();
             hovered = media; // also refreshes url if the src changed
-            media?.el.classList.add('ext-hover');
+            if (settings.hoverGlow) media?.el.classList.add('ext-hover');
         });
     }, { passive: true });
 

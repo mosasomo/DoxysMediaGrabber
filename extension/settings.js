@@ -4,6 +4,7 @@ const GRABBER_DEFAULTS = Object.freeze({
     enabled: true,
     mode: 'direct',          // 'direct' = download what's hovered, 'click' = click it, then download what opens
     clickImagesOnly: false,  // in click mode, only click images; videos download directly
+    hoverGlow: true,         // green outline around the media under the cursor
     hotkey: { code: 'Quote', key: "'", ctrl: false, alt: false, shift: false, meta: false }
 });
 

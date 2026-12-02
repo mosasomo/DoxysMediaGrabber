@@ -18,6 +18,8 @@ function render() {
     $('sub').classList.toggle('open', settings.mode === 'click');
     $('imagesOnlySwitch').classList.toggle('on', settings.clickImagesOnly);
     $('imagesOnly').setAttribute('aria-checked', settings.clickImagesOnly);
+    $('glowSwitch').classList.toggle('on', settings.hoverGlow);
+    $('glow').setAttribute('aria-checked', settings.hoverGlow);
 
     $('kbd').textContent = recording ? '…' : grabberHotkeyLabel(settings.hotkey);
     $('kbd').classList.toggle('rec', recording);
@@ -41,6 +43,7 @@ for (const row of document.querySelectorAll('[data-mode]')) {
     row.addEventListener('click', () => save({ mode: row.dataset.mode }));
 }
 $('imagesOnly').addEventListener('click', () => save({ clickImagesOnly: !settings.clickImagesOnly }));
+$('glow').addEventListener('click', () => save({ hoverGlow: !settings.hoverGlow }));
 
 // ---- shortcut recording
 $('keyRow').addEventListener('click', () => { recording = !recording; render(); });
